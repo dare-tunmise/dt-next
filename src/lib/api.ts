@@ -277,7 +277,7 @@ export const api = {
       const response = await fetch(
         url,
         opts?.revalidate
-          ? { next: { revalidate: opts.revalidate } }
+          ? { next: { revalidate: opts.revalidate, tags: ['blogs'] } }
           : { cache: 'no-store' }
       );
       if (!response.ok) throw new Error('Failed to fetch blogs');
@@ -287,7 +287,7 @@ export const api = {
       const response = await fetch(
         `${API_BASE_URL}/api/blogs/${slug}`,
         opts?.revalidate
-          ? { next: { revalidate: opts.revalidate } }
+          ? { next: { revalidate: opts.revalidate, tags: ['blogs'] } }
           : { cache: 'no-store' }
       );
       if (!response.ok) {
@@ -309,7 +309,7 @@ export const api = {
       const response = await fetch(
         `${API_BASE_URL}/api/blogs/category/${category}?page=${page}&limit=${limit}`,
         opts?.revalidate
-          ? { next: { revalidate: opts.revalidate } }
+          ? { next: { revalidate: opts.revalidate, tags: ['blogs'] } }
           : { cache: 'no-store' }
       );
       if (!response.ok) throw new Error('Failed to fetch blogs');
